@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Aqeeb ❤️</title>
+
+<style>
+body {
+  text-align:center;
+  font-family: 'Segoe UI';
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  overflow-x:hidden;
+}
+
+/* title */
+h1 { color:#ff2e63; }
+
+/* gallery */
+.gallery img {
+  width:110px;
+  border-radius:15px;
+  margin:6px;
+}
+
+/* button */
+button {
+  padding:12px 25px;
+  background:#ff2e63;
+  color:white;
+  border:none;
+  border-radius:25px;
+  margin:10px;
+}
+
+/* popup letter */
+#letter {
+  display:none;
+  position:fixed;
+  top:20%;
+  left:10%;
+  width:80%;
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+/* candle */
+.candle {
+  font-size:40px;
+  cursor:pointer;
+}
+
+/* hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: float 5s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-100vh); opacity:0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Happy Birthday My Love Aqeeb 🎂❤️</h1>
+
+<p id="typing"></p>
+
+<div class="gallery">
+  <img src="C:\Users\MD Rehan\Downloads\WhatsApp Image 2026-04-29 at 9.42.58 PM.jpeg">
+  <img src="C:\Users\MD Rehan\Downloads\WhatsApp Image 2026-04-29 at 9.42.57 PM (1).jpeg">
+  <img src="C:\Users\MD Rehan\Downloads\WhatsApp Image 2026-04-29 at 9.42.57 PM.jpeg">
+</div>
+
+<br>
+
+<button onclick="openLetter()">💌 Open My Letter</button>
+
+<button onclick="playVideo()">🎁 Open Surprise</button>
+
+<br><br>
+
+<!-- candle -->
+<div>
+  <p>Make a wish & blow the candle 🥹</p>
+  <div class="candle" onclick="blowCandle()">🕯️</div>
+</div>
+
+<!-- video -->
+<video id="video" width="300" controls style="display:none">
+  <source src="C:\Users\MD Rehan\Downloads\WhatsApp Video 2026-04-29 at 9.51.56 PM.mp4" type="video/mp4">
+</video>
+
+<!-- music -->
+<audio autoplay loop>
+  <source src="C:\Users\MD Rehan\Downloads\Tum Tak - Raanjhanaa (128 kbps).mp3" type="audio/mpeg">
+</audio>
+
+<!-- letter popup -->
+<div id="letter">
+  <h2>For You 💖</h2>
+  <p>
+  Aqeeb, you are the most special part of my life 🥹❤️<br><br>
+  Every moment with you feels like magic ✨<br>
+  I pray you always stay happy and smiling 😊<br><br>
+  I love you more than words can ever express 💘
+  </p>
+  <button onclick="closeLetter()">Close</button>
+</div>
+
+<script>
+
+// typing effect
+let msg = "You are my happiness, my safe place, my everything 💖";
+let i=0;
+function type(){
+  if(i<msg.length){
+    document.getElementById("typing").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(type,40);
+  }
+}
+type();
+
+// letter
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+}
+function closeLetter(){
+  document.getElementById("letter").style.display="none";
+}
+
+// video
+function playVideo(){
+  document.getElementById("video").style.display="block";
+}
+
+// candle
+function blowCandle(){
+  alert("Wish accepted 🥹✨ Happy Birthday ❤️");
+}
+
+// hearts
+function heart(){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,300);
+
+</script>
+
+</body>
+</html>
